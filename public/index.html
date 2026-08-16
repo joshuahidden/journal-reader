@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="manifest" href="site.webmanifest">
+    <title>Journal Reader</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="brand">
+        <img class="mark" src="apple-touch-icon.png" alt="" width="64" height="64" />
+        <div>
+          <p class="eyebrow">Private, local-only reader</p>
+          <h1>Journal Reader</h1>
+          <p id="summary">Choose your Apple Journal export to begin.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <label class="button primary" for="zip-input">Open ZIP</label>
+        <input id="zip-input" type="file" accept=".zip,application/zip" hidden />
+        <label class="button" for="folder-input">Open folder</label>
+        <input id="folder-input" type="file" webkitdirectory multiple hidden />
+      </div>
+    </header>
+
+    <main>
+      <section id="drop-zone" class="drop-zone" tabindex="0" aria-label="Drop Apple Journal export here">
+        <strong>Drop AppleJournalEntries.zip here</strong>
+        <span>Nothing is uploaded. Your browser reads the export only in memory.</span>
+      </section>
+
+      <section id="controls" class="controls" hidden>
+        <label class="search"><span>Search</span><input id="search" type="search" placeholder="Search every entry" /></label>
+        <nav id="year-nav" aria-label="Filter by year"></nav>
+      </section>
+
+      <section id="export-panel" class="export-panel" hidden aria-labelledby="export-title">
+        <div>
+          <p class="eyebrow">Take a copy</p>
+          <h2 id="export-title">Export entries</h2>
+          <p>Choose a date range and exactly what to include. The file is created only in your browser.</p>
+        </div>
+        <div class="export-options">
+          <label>From <input id="export-start" type="date" /></label>
+          <label>To <input id="export-end" type="date" /></label>
+          <label>Format <select id="export-format"><option value="html">HTML document</option><option value="text">Plain text</option></select></label>
+          <label class="toggle"><input id="export-mood" type="checkbox" checked /> Include mood</label>
+          <label class="toggle"><input id="export-attachments" type="checkbox" checked /> Include attachments</label>
+          <label class="toggle"><input id="export-dates" type="checkbox" checked /> Include entry dates</label>
+          <button id="copy-all" class="button" type="button" disabled>Copy selected text</button>
+          <button id="export-download" class="button primary" type="button">Download export</button>
+        </div>
+      </section>
+
+      <aside id="toc" class="toc" hidden aria-label="Journal navigation"></aside>
+      <section id="journal" class="journal" aria-live="polite"></section>
+    </main>
+
+    <template id="entry-template">
+      <article class="entry">
+        <header><time></time><h2></h2><button class="copy-entry button small">Copy entry</button></header>
+        <div class="entry-content"></div>
+        <details class="metadata"><summary>Export details</summary><pre></pre></details>
+      </article>
+    </template>
+    <script src="vendor/jszip.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

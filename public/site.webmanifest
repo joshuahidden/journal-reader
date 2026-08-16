@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "Journal Reader",
+  "short_name": "Journal",
+  "description": "A private, local-only reader for Apple Journal exports. Nothing leaves your browser.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#fff0ee",
+  "background_color": "#fef4f2",
+  "icons": [
+    { "src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

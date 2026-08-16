@@ -1,0 +1,18 @@
+# Journal data must never be committed — this repo is publicly deployed.
+AppleJournalEntries*/
+**/Entries/
+**/Resources/
+*.zip
+journal-export-*.html
+journal-export-*.txt
+summary.html
+
+# macOS / editor
+.DS_Store
+.vscode/
+
+# Tooling, if wrangler is added locally later
+node_modules/
+.wrangler/
+.dev.vars
+.env*
